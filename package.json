@@ -1,0 +1,12 @@
+{
+  "name": "kto-to-powiedzial",
+  "version": "1.0.0",
+  "description": "Teleturniej Kto to powiedział?!",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
