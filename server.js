@@ -85,21 +85,21 @@ function setp(pid){const p=S.players.find(x=>x.pid===pid);if(!p)return;const v=p
 function rm(pid){const p=S.players.find(x=>x.pid===pid);if(p&&confirm('Usunąć gracza '+p.name+'?'))post('/host/remove',{pid})}
 function goq(){const v=prompt('Przejdź do pytania numer (1-'+S.total+'). Pytanie wystartuje po kliknięciu „Następne pytanie”.','');if(v===null)return;const n=parseInt(v,10);if(n>=1&&n<=S.total)post('/host/goto',{n})}
 function rulesHtml(){const t=S.timeSec===60?'minutę':S.timeSec+' sekund';
-return '<div class="rules"><div class="rt">Witajcie w teleturnieju <span>„Kto to powiedział?!”</span></div>'+
-'<p class="ri">Waszym zadaniem będzie odgadnąć, <b>kto jest autorem</b> wyświetlonych słów lub tekstu.</p>'+
+return '<div class="rules"><div class="rt">Dzień dobrrrrrrrrra. Witajcie w teleturnieju <span>„Kto to powiedział?!”</span></div>'+
+'<p class="ri">Waszym zadaniem będzie odgadnąć kto to powiedzaił lol.</p>'+
 '<div class="cols"><div><h3>🎮 Jak się gra</h3><ol>'+
 '<li>Na ekranie pojawia się cytat. Macie <b>'+t+'</b> na odpowiedź.</li>'+
 '<li>Wpisujecie autora i zatwierdzacie <b>Enterem</b>.</li>'+
 '<li>Odpowiedzi udzielacie <b>tylko raz</b>. Nie można jej zmienić, więc pomyślcie dobrze!</li>'+
 '<li>W trakcie rundy nie wiecie, czy odpowiedzieliście dobrze, ani co wpisali inni.</li>'+
-'<li>Gdy <b>wszyscy odpowiedzą</b> albo upłynie czas, jest chwila na przemyślenia: pochwalcie się, dlaczego Wasza odpowiedź jest celna. Dopiero potem poznajecie wyniki.</li></ol></div>'+
+'<li>Gdy <b>wszyscy odpowiedzą</b> albo upłynie czas, jest chwila na gadke kto czemu uważa że było tak i tak. Dopiero potem poznajecie wyniki.</li></ol></div>'+
 '<div><h3>🏆 Punktacja</h3><ul>'+
 '<li>✅ Poprawna odpowiedź: <b>+1 punkt</b></li>'+
 '<li>⚡ Najszybsza poprawna odpowiedź: <b>+1 punkt extra</b> (razem 2)</li>'+
 '<li>🎯 Tylko jedna osoba odpowiedziała poprawnie: <b>+3 punkty</b></li>'+
 '<li>❌ Zła odpowiedź lub brak: <b>0 punktów</b></li></ul>'+
-'<h3>💡 Wskazówki</h3><ul><li>Wielkość liter i polskie znaki nie mają znaczenia.</li><li>Drobna literówka nie przeszkadza.</li><li>Podawajcie samo nazwisko albo imię i nazwisko.</li></ul></div></div>'+
-'<p class="rf">Pytań: '+S.total+' · Wygrywa osoba z największą liczbą punktów. Powodzenia! 🍀</p></div>'}
+'<h3>💡 Wskazówki</h3><ul><li>Wielkość liter i polskie znaki nie mają znaczenia.</li><li>Drobna literówka nie przeszkadza.</li><li>Podawajcie samą ksywę poprostu</li></ul></div></div>'+
+'<p class="rf">Pytań: '+S.total+' · Wygrywa osoba z największą liczbą punktów. Pozdrawiam masterwudzie. Powodzenia! </p></div>'}
 function endHtml(){const top=S.players.length?S.players[0].score:0;const w=S.players.filter(p=>p.score===top).map(p=>'<span class="wn">'+esc(p.name)+'</span>');
 let t='';if(top>0&&w.length)t=w.length===1?'Gratulacje dla '+w[0]+'!':'Remis! Gratulacje dla '+w.slice(0,-1).join(', ')+' i '+w[w.length-1]+'!';
 return '<div class="q">Koniec gry! 🎉</div>'+(t?'<div class="q win">🏆 '+t+' 🏆</div>':'')}
